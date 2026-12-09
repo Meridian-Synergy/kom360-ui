@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Validation locale avant de pousser (régime CI solo, POC_PLAYBOOK/15-CI-SOLO).
+#
+# La CI de PR ne fait qu'un filet (tests unitaires) ; la validation réelle est
+# ici : lint, typecheck, tests, build Storybook (`pnpm verify`).
+#
+# Installer une fois par clone :  git config core.hooksPath .githooks
+# Contourner :                    git push --no-verify   (décision de Denis)
+#                                 SKIP_VERIFY=1 git push
+#
+# ⚠️ `pipefail` est indispensable : sans lui, `pnpm verify | tee` rend le code
+# de sortie de `tee`, toujours 0, et le hook annonce « OK » sur un échec.
+set -eo pipefail
+
+if [ "${SKIP_VERIFY:-}" = "1" ]; then
+  echo "pre-push : ignoré (SKIP_VERIFY=1)"
+  exit 0
+fi
+
+echo "pre-push : validation locale (pnpm verify)…"
+start=$(date +%s)
+
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+
+pnpm verify 2>&1 | tee "$log"
+
+echo "pre-push : OK en $(( $(date +%s) - start )) s"

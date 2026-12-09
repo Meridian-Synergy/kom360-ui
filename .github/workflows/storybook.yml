@@ -1,0 +1,37 @@
+name: Storybook
+
+# Construit Storybook à chaque push sur main et le garde en artefact du run
+# (onglet Actions, 14 jours).
+#
+# ⚠️ Pas de GitHub Pages ici, contrairement à machinery360-ui : kom360-ui est
+# PRIVÉ, et Pages sur un dépôt privé demande un plan payant. Le jour où le
+# dépôt passe public, reprendre le job peaceiris/actions-gh-pages du gabarit
+# (et régler Pages sur build_type=legacy, source gh-pages).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+concurrency:
+  group: storybook
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build Storybook
+        run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook-static
+          retention-days: 14

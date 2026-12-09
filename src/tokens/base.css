@@ -1,0 +1,81 @@
+/*
+ * Kom360 : couche de base (typographie, focus, accessibilité).
+ *
+ * Règles globales qu'un style `scoped` ne peut pas exprimer. À importer UNE
+ * fois par consommateur, après les tokens :
+ *
+ *   @import "kom360-ui/tokens/tokens.css";
+ *   @import "kom360-ui/tokens/base.css";
+ *
+ * Autonome : chaque token utilisé ici porte un repli littéral.
+ */
+
+/* ⚠️ Styler html/body, pas seulement les tokens : sans ça, le texte de page
+ * retombe sur la police serif du navigateur pendant que les composants portent
+ * la leur (vécu FDC 2026-07-07). */
+html {
+  font-family: var(--k-font-sans, system-ui, sans-serif);
+  color: var(--k-color-text, #1F2430);
+  background: var(--k-color-bg, #FAFAF9);
+  line-height: 1.5;
+  color-scheme: var(--k-scheme, light);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+}
+
+a {
+  color: var(--k-color-primary-text, #C2410C);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Focus clavier visible, et seulement au clavier. */
+:focus-visible {
+  outline: var(--k-focus-ring, 2px solid #C2410C);
+  outline-offset: var(--k-focus-offset, 2px);
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Masqué à l'écran, lu par les lecteurs d'écran. */
+.k-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

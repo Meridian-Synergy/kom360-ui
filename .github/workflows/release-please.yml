@@ -1,0 +1,22 @@
+name: Release
+
+# Versionnement seul : tient une Release PR (bump de package.json + CHANGELOG)
+# et pose le tag vX.Y.Z à sa fusion. Le DS se consomme depuis `main` (archive
+# épinglée au commit), pas par version : pas d'image, pas de déploiement ici.
+# ⚠️ La Release PR ne se fusionne que sur le go de Denis.
+on:
+  push:
+    branches: [main]
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          release-type: node
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

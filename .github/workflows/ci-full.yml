@@ -1,0 +1,39 @@
+name: CI complète (à la demande)
+
+# CI COMPLÈTE, EN SOMMEIL : elle ne se déclenche pas sur les PR.
+#
+# Régime CI solo (POC_PLAYBOOK/15-CI-SOLO, contrat Kom360 J1 § 1) : Denis
+# travaille seul, la validation vit sur le poste (`pnpm verify` accroché à
+# `.githooks/pre-push`). Ce workflow garde le contenu complet, lançable à la
+# main depuis l'onglet Actions.
+#
+# POUR LA RÉACTIVER, le jour où un second développeur arrive : remplacer le
+# bloc `on:` par `pull_request: { branches: [main], paths-ignore: ['**.md'] }`
+# et supprimer ci-light.yml.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Node 22, pas 20 : @nuxt/eslint utilise Object.groupBy (Node 21+).
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Test
+        run: pnpm test
+      - name: Build Storybook
+        run: pnpm build
