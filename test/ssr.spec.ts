@@ -13,6 +13,10 @@ import * as DS from '../src/index'
 const REQUIRED_PROPS: Record<string, Record<string, unknown>> = {
   KLoadingState: { label: 'Chargement' },
   KLocaleSwitcher: { modelValue: 'fr', locales: [{ code: 'fr', name: 'Français', flag: 'fr' }] },
+  KModal: { title: 'Titre' },
+  KTable: { caption: 'Comptes', columns: [{ key: 'name', label: 'Compte' }], rows: [{ id: 1, name: 'Exemple' }] },
+  KEmptyState: { title: 'Vide' },
+  KSelect: { modelValue: 'a', options: [{ value: 'a', label: 'A' }] },
 }
 
 describe('rendu serveur', () => {
