@@ -1,0 +1,8 @@
+# Changelog
+
+## [0.2.0](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.1.0...v0.2.0) (2026-12-09)
+
+
+### Features
+
+* **composants:** socle formulaires, cartes, alertes, modale, tableau, état vide ([#2](https://github.com/Meridian-Synergy/kom360-ui/issues/2)) ([40ccf39](https://github.com/Meridian-Synergy/kom360-ui/commit/40ccf3986d29bc3b4da4e1d776b1e62e2695fd1a))
