@@ -80,6 +80,19 @@
   --k-chart-up:       var(--k-success-text);
   --k-chart-down:     var(--k-danger-text);
 
+  /* === Réseaux sociaux (KNetworkIcon) : couleur OFFICIELLE de chaque marque,
+   * relevée dans Simple Icons (16.40.0 ; LinkedIn : 13.21.0, dernière version
+   * qui le porte). Jamais une autre teinte : un logo se montre dans sa couleur
+   * ou en monochrome (`tone="mono"`, couleur du texte). Contraste ≥ 3:1 sur
+   * fond et surface (WCAG 1.4.11), vérifié par test/contrast.spec.ts. */
+  --k-network-instagram: #FF0069;
+  --k-network-linkedin:  #0A66C2;
+  --k-network-tiktok:    #000000;
+  --k-network-youtube:   #FF0000;
+  --k-network-x:         #000000;
+  --k-network-facebook:  #0866FF;
+  --k-network-reddit:    #FF4500;
+
   /* === Alias de compatibilité (charte 0.2, consommés par l'App et le site) ===
    * Ils pointent vers les nouvelles familles : ne pas leur donner de valeur
    * propre. À retirer quand l'App et le site seront passés aux nouveaux noms. */
@@ -179,4 +192,11 @@
   --k-info-bg:      #172A4A;
   --k-neutral-text: #A3ACC0;
   --k-neutral-bg:   #222C42;
+
+  /* Réseaux : les logos noirs (X, TikTok) et le bleu LinkedIn (2,8:1 sur la
+   * surface marine) passent en version blanche, que leurs chartes prévoient
+   * sur fond sombre. Les autres gardent leur couleur officielle. */
+  --k-network-linkedin: var(--k-color-text);
+  --k-network-tiktok:   var(--k-color-text);
+  --k-network-x:        var(--k-color-text);
 }

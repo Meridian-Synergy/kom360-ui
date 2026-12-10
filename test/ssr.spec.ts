@@ -16,6 +16,8 @@ const REQUIRED_PROPS: Record<string, Record<string, unknown>> = {
   KModal: { title: 'Titre' },
   KTable: { caption: 'Comptes', columns: [{ key: 'name', label: 'Compte' }], rows: [{ id: 1, name: 'Exemple' }] },
   KEmptyState: { title: 'Vide' },
+  KNetworkIcon: { network: 'instagram' },
+  KNetworkLabel: { network: 'linkedin' },
   KSelect: { modelValue: 'a', options: [{ value: 'a', label: 'A' }] },
 }
 
