@@ -49,11 +49,11 @@ const emit = defineEmits<{ 'update:modelValue': [theme: 'light' | 'dark'] }>()
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-md, 8px);
   background: transparent;
   color: var(--k-color-text, #1F2430);
   cursor: pointer;
 }
-.k-theme:hover { border-color: var(--k-color-muted, #5B6170); }
+.k-theme:hover { border-color: var(--k-color-muted, #5B6275); }
 </style>

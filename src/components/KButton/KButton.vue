@@ -10,11 +10,15 @@ import KSpinner from '../KSpinner/KSpinner.vue'
  * action d'une page à l'autre).
  *
  * Taxonomie figée, décidée une fois :
- *   primary   → l'action principale de la page
+ *   primary   → l'action principale de la page (aplat menthe)
  *   secondary → neutre, retour, annuler
- *   accent    → action secondaire mise en avant (sarcelle)
- *   danger    → action destructive
+ *   accent    → action secondaire mise en avant (teinte menthe, texte de marque)
+ *   danger    → arrêt et suppression (« Arrêt d'urgence » : rouge plein)
  *   ghost     → tertiaire, en ligne
+ *
+ * Charte, règle 2 : un bouton porte la MARQUE, jamais un état. Pas de variante
+ * `success`, `warning` ou `info` ; `danger` est la seule exception assumée.
+ * Une variante inconnue retombe sur `secondary`, avec un avertissement.
  *
  * Toutes les variantes suivent le thème : pas de prop `dark`, pas de surface en dur.
  */
@@ -38,6 +42,13 @@ const props = withDefaults(defineProps<{
   variant: 'primary',
   size: 'md',
   type: 'button',
+})
+
+const VARIANTS = ['primary', 'secondary', 'accent', 'danger', 'ghost'] as const
+const resolvedVariant = computed(() => {
+  if ((VARIANTS as readonly string[]).includes(props.variant)) return props.variant
+  console.warn(`[KButton] variante « ${props.variant} » refusée : un bouton porte la marque, pas un état (charte, règle 2).`)
+  return 'secondary'
 })
 
 const isDisabled = computed(() => props.disabled || props.loading)
@@ -71,7 +82,7 @@ const spinnerSize = computed(() => (props.size === 'lg' ? 18 : props.size === 's
   <component
     :is="tag"
     class="k-button"
-    :class="[`k-button--${variant}`, `k-button--${size}`, { 'k-button--block': block, 'k-button--loading': loading }]"
+    :class="[`k-button--${resolvedVariant}`, `k-button--${size}`, { 'k-button--block': block, 'k-button--loading': loading }]"
     v-bind="nativeAttrs"
   >
     <KSpinner v-if="loading" :size="spinnerSize" class="k-button__spinner" />
@@ -89,6 +100,7 @@ const spinnerSize = computed(() => (props.size === 'lg' ? 18 : props.size === 's
   border-radius: var(--k-radius-md, 8px);
   font-family: inherit;
   font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -111,38 +123,41 @@ const spinnerSize = computed(() => (props.size === 'lg' ? 18 : props.size === 's
 .k-button--lg { padding: 14px 26px; font-size: var(--k-text-md, 1rem);     min-height: 52px; }
 
 .k-button--primary {
-  background: var(--k-color-primary, #C2410C);
-  color: var(--k-color-on-primary, #FFFFFF);
+  background: var(--k-primary-solid, #0B766F);
+  color: var(--k-primary-on, #FFFFFF);
 }
 .k-button--primary:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--k-color-primary-hover, #9A3412);
+  background: var(--k-primary-hover, #095E58);
 }
 
 .k-button--secondary {
   background: transparent;
-  border-color: var(--k-color-border, #E4E4E0);
+  border-color: var(--k-color-border, #DADCE3);
   color: var(--k-color-text, #1F2430);
 }
 .k-button--secondary:hover:not(:disabled):not([aria-disabled='true']) {
-  border-color: var(--k-color-muted, #5B6170);
+  border-color: var(--k-color-muted, #5B6275);
 }
 
 .k-button--accent {
-  background: var(--k-color-accent, #0F766E);
-  color: var(--k-color-on-accent, #FFFFFF);
+  background: var(--k-primary-tint, #E0F2F0);
+  color: var(--k-primary-text, #0B766F);
+}
+.k-button--accent:hover:not(:disabled):not([aria-disabled='true']) {
+  border-color: var(--k-primary-text, #0B766F);
 }
 
 .k-button--danger {
-  background: var(--k-color-danger, #B91C1C);
-  color: var(--k-color-on-danger, #FFFFFF);
+  background: var(--k-danger-solid, #B91C1C);
+  color: var(--k-danger-on, #FFFFFF);
 }
 
 .k-button--ghost {
   background: transparent;
-  color: var(--k-color-primary-text, #C2410C);
+  color: var(--k-primary-text, #0B766F);
 }
 .k-button--ghost:hover:not(:disabled):not([aria-disabled='true']) {
-  background: color-mix(in srgb, var(--k-color-primary, #C2410C) 10%, transparent);
+  background: var(--k-primary-tint, #E0F2F0);
 }
 
 .k-button__spinner { flex-shrink: 0; }

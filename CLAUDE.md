@@ -8,10 +8,20 @@ porte que le spécifique dépôt.
 
 - Composants **`K*`**, un dossier par composant (`src/components/KButton/`), avec sa story.
 - Tokens **`--k-*`** dans `src/tokens/tokens.css`, couche de base dans `base.css`.
-- Charte (contrat § 4) : corail foncé `#C2410C` (action), encre `#1F2430`, sarcelle `#0F766E`,
-  fond `#FAFAF9`, thème sombre sous `:root[data-theme='dark']` (tokens sémantiques seulement).
-- Aplat et texte coloré sont deux tokens (`--k-color-primary` / `--k-color-primary-text`) :
-  un aplat porte du blanc, un texte se pose sur le fond. Ne pas les confondre.
+- Charte **« Menthe ajustée »** (décision de Denis, 2026-12-10), story `Fondations/Charte` :
+  marque `--k-primary-*` (clair `#0B766F`, sombre `#5EEAD4` sur marine `#10192C`), états
+  `--k-success-*`, `--k-warning-*`, `--k-danger-*`, `--k-info-*`, `--k-neutral-*`
+  (`-text`, `-bg`, `-solid`, `-on`), or `--k-gold` réservé au logo. Thème sombre sous
+  `:root[data-theme='dark']`.
+- Quatre règles gardées par `test/charte.spec.ts` et `test/k-brand.spec.ts` : deux verts
+  à 25° au moins (marque/succès) ; un bouton porte la marque, jamais un état (sauf `danger`) ;
+  jamais la couleur seule (icône + libellé pour un état, flèche + signe pour `KDelta`) ;
+  séries de graphique en marque, variations seules en état.
+- Les anciens `--k-color-primary`, `-accent`, `-error`, `-beta-*`… sont des **alias** vers les
+  nouvelles familles (liste dans `charte.spec.ts`) : ne jamais leur rendre une valeur propre.
+- Polices embarquées (`src/fonts/*.woff2`, licences OFL jointes, `fonts.css` importé par
+  `base.css`) : Barlow, Barlow Condensed (`.k-caps`, BÊTA), Space Mono (`.k-num`, chiffres).
+  Jamais de Google Fonts à l'exécution.
 
 ## Gardes (`pnpm test`)
 

@@ -20,7 +20,7 @@ type Story = StoryObj<typeof KButton>
 
 export const Playground: Story = {}
 
-/** La taxonomie figée : une variante par intention, jamais par écran. */
+/** La taxonomie figée : une variante par intention, jamais par écran. Aucune variante d'état (règle 2), sauf `danger`. */
 export const Variantes: Story = {
   render: () => ({
     components: { KButton },
@@ -29,7 +29,7 @@ export const Variantes: Story = {
         <KButton>Primaire</KButton>
         <KButton variant="secondary">Annuler</KButton>
         <KButton variant="accent">Accent</KButton>
-        <KButton variant="danger">Archiver le compte</KButton>
+        <KButton variant="danger">Arrêt d'urgence</KButton>
         <KButton variant="ghost">Voir le détail</KButton>
         <KButton loading>Envoi</KButton>
         <KButton disabled>Indisponible</KButton>

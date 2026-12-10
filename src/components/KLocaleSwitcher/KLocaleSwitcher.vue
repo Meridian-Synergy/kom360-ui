@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   min-height: 44px;
   padding: 0 10px;
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-md, 8px);
   background: transparent;
   color: var(--k-color-text, #1F2430);
@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   cursor: pointer;
 }
-.k-locale__trigger:hover { border-color: var(--k-color-muted, #5B6170); }
+.k-locale__trigger:hover { border-color: var(--k-color-muted, #5B6275); }
 
 .k-locale__flag {
   display: inline-block;
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
   padding: 4px;
   list-style: none;
   background: var(--k-color-surface, #FFFFFF);
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-md, 8px);
   box-shadow: var(--k-shadow-md, 0 4px 20px rgba(31, 36, 48, 0.12));
   max-height: 60vh;
@@ -207,9 +207,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .k-locale__option:hover,
-.k-locale__option:focus-visible { background: var(--k-color-bg, #FAFAF9); }
+.k-locale__option:focus-visible { background: var(--k-color-bg, #F7F7F9); }
 .k-locale__option--active { font-weight: 700; }
-.k-locale__check { margin-left: auto; color: var(--k-color-primary-text, #C2410C); }
+.k-locale__check { margin-left: auto; color: var(--k-primary-text, #0B766F); }
 
 @media (max-width: 48rem) {
   /* Drapeau seul sur mobile : le sélecteur ne doit pas manger une ligne. */

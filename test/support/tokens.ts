@@ -73,3 +73,23 @@ export function contrast(fg: string, bg: string): number {
   const [a, b] = [luminance(fg), luminance(bg)]
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
 }
+
+/** Teinte TSL (HSL) en degrés, 0 à 360. */
+export function hue(hex: string): number {
+  const [r, g, b] = toRgb(hex).map(c => c / 255) as Rgb
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const d = max - min
+  if (d === 0) return 0
+  let h: number
+  if (max === r) h = ((g - b) / d) % 6
+  else if (max === g) h = (b - r) / d + 2
+  else h = (r - g) / d + 4
+  return (h * 60 + 360) % 360
+}
+
+/** Écart angulaire entre deux teintes, 0 à 180. */
+export function hueGap(a: number, b: number): number {
+  const d = Math.abs(a - b) % 360
+  return d > 180 ? 360 - d : d
+}

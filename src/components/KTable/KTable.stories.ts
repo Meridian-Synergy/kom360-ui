@@ -28,7 +28,7 @@ export const Donnees: Story = {
     setup: () => ({ columns, rows }),
     template: `
       <KTable caption="Comptes sociaux" :columns="columns" :rows="rows">
-        <template #cell-mode="{ value }"><KBadge :label="value" :variant="value === 'Pilote' ? 'primary' : value === 'Assisté' ? 'accent' : 'neutral'" /></template>
+        <template #cell-mode="{ value }"><KBadge :label="value" :variant="value === 'En pause' ? 'warning' : 'brand'" /></template>
       </KTable>`,
   }),
 }

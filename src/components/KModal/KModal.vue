@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
   margin: auto;
   background: var(--k-color-surface, #FFFFFF);
   color: var(--k-color-text, #1F2430);
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-lg, 14px);
   box-shadow: var(--k-shadow-lg, 0 12px 40px rgba(31, 36, 48, 0.18));
   overflow: hidden;
@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: var(--k-space-md, 16px);
   padding: var(--k-space-md, 16px) var(--k-space-lg, 24px);
-  border-bottom: 1px solid var(--k-color-border, #E4E4E0);
+  border-bottom: 1px solid var(--k-color-border, #DADCE3);
 }
 .k-modal__title {
   margin: 0;
@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: var(--k-radius-md, 8px);
   background: transparent;
-  color: var(--k-color-muted, #5B6170);
+  color: var(--k-color-muted, #5B6275);
   cursor: pointer;
 }
 .k-modal__close:hover { color: var(--k-color-text, #1F2430); }
@@ -150,6 +150,6 @@ onBeforeUnmount(() => {
   justify-content: flex-end;
   gap: var(--k-space-sm, 8px);
   padding: var(--k-space-md, 16px) var(--k-space-lg, 24px);
-  border-top: 1px solid var(--k-color-border, #E4E4E0);
+  border-top: 1px solid var(--k-color-border, #DADCE3);
 }
 </style>

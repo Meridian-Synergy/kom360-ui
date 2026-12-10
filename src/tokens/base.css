@@ -7,8 +7,10 @@
  *   @import "kom360-ui/tokens/tokens.css";
  *   @import "kom360-ui/tokens/base.css";
  *
- * Autonome : chaque token utilisé ici porte un repli littéral.
+ * Autonome : chaque token utilisé ici porte un repli littéral. Importe les
+ * polices embarquées (fonts.css) : rien d'autre à ajouter côté consommateur.
  */
+@import './fonts.css';
 
 /* ⚠️ Styler html/body, pas seulement les tokens : sans ça, le texte de page
  * retombe sur la police serif du navigateur pendant que les composants portent
@@ -16,7 +18,7 @@
 html {
   font-family: var(--k-font-sans, system-ui, sans-serif);
   color: var(--k-color-text, #1F2430);
-  background: var(--k-color-bg, #FAFAF9);
+  background: var(--k-color-bg, #F7F7F9);
   line-height: 1.5;
   color-scheme: var(--k-scheme, light);
   -webkit-text-size-adjust: 100%;
@@ -28,10 +30,26 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
+  font-weight: 700;
 }
 
 a {
-  color: var(--k-color-primary-text, #C2410C);
+  color: var(--k-primary-text, #0B766F);
+}
+
+/* Chiffres, codes, valeurs de tuiles : Space Mono. */
+code, kbd, samp, pre,
+.k-num {
+  font-family: var(--k-font-mono, ui-monospace, monospace);
+}
+.k-num { font-variant-numeric: tabular-nums; }
+
+/* Étiquette en capitales (section de menu, en-tête de colonne) : Barlow Condensed. */
+.k-caps {
+  font-family: var(--k-font-condensed, 'Arial Narrow', sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 *,
@@ -42,7 +60,7 @@ a {
 
 /* Focus clavier visible, et seulement au clavier. */
 :focus-visible {
-  outline: var(--k-focus-ring, 2px solid #C2410C);
+  outline: var(--k-focus-ring, 2px solid #0B766F);
   outline-offset: var(--k-focus-offset, 2px);
 }
 :focus:not(:focus-visible) {

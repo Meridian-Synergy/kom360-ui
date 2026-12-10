@@ -16,6 +16,6 @@ export const Playground: Story = {}
 export const Tailles: Story = {
   render: () => ({
     components: { KSpinner },
-    template: '<div style="display:flex;gap:16px;align-items:center;color:var(--k-color-primary-text)"><KSpinner :size="14" /><KSpinner :size="24" /><KSpinner :size="40" label="Chargement" /></div>',
+    template: '<div style="display:flex;gap:16px;align-items:center;color:var(--k-primary-text)"><KSpinner :size="14" /><KSpinner :size="24" /><KSpinner :size="40" label="Chargement" /></div>',
   }),
 }

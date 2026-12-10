@@ -2,7 +2,9 @@
 /**
  * KWordmark : le mot-symbole « Kom360 » (contrat J1, § 4 : texte, pas de logo dessiné).
  *
- * « Kom » à l'encre, « 360 » en corail. Les deux moitiés sont des `span`
+ * Charte « Menthe ajustée » : « Kom » en couleur de marque, « 360 » en or.
+ * L'or est réservé au logo : un logotype est hors du critère de contraste
+ * WCAG 1.4.3, ce qui n'en fait pas une couleur de texte (2,29:1 sur blanc). Les deux moitiés sont des `span`
  * accolés, sans espace : un lecteur d'écran lit « Kom360 » d'un seul mot.
  * `as` permet de le rendre en lien (`NuxtLink`, `a`) ou en titre.
  */
@@ -21,14 +23,14 @@ withDefaults(defineProps<{
   display: inline-flex;
   align-items: baseline;
   font-family: var(--k-font-sans, system-ui, sans-serif);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
 }
-.k-wordmark__kom { color: var(--k-color-text, #1F2430); }
-.k-wordmark__num { color: var(--k-color-primary-text, #C2410C); }
+.k-wordmark__kom { color: var(--k-primary-text, #0B766F); }
+.k-wordmark__num { color: var(--k-gold, #C9A84C); }
 .k-wordmark--sm { font-size: 1.125rem; }
 .k-wordmark--md { font-size: 1.5rem; }
 .k-wordmark--lg { font-size: 2.25rem; }

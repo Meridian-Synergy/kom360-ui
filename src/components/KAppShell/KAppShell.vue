@@ -110,7 +110,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--k-color-bg, #FAFAF9);
+  background: var(--k-color-bg, #F7F7F9);
   color: var(--k-color-text, #1F2430);
 }
 .k-shell__body {
@@ -130,14 +130,14 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   display: flex;
   flex-direction: column;
   background: var(--k-color-surface, #FFFFFF);
-  border-right: 1px solid var(--k-color-border, #E4E4E0);
+  border-right: 1px solid var(--k-color-border, #DADCE3);
 }
 .k-shell__brand {
   display: flex;
   align-items: center;
   min-height: var(--k-shell-bar-height, 60px);
   padding: 0 var(--k-space-md, 16px);
-  border-bottom: 1px solid var(--k-color-border, #E4E4E0);
+  border-bottom: 1px solid var(--k-color-border, #DADCE3);
 }
 .k-shell__nav {
   flex: 1;
@@ -145,7 +145,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 }
 .k-shell__side-footer {
   padding: var(--k-space-sm, 8px);
-  border-top: 1px solid var(--k-color-border, #E4E4E0);
+  border-top: 1px solid var(--k-color-border, #DADCE3);
 }
 
 .k-shell__content {
@@ -164,7 +164,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   min-height: var(--k-shell-bar-height, 60px);
   padding: 0 var(--k-space-md, 16px);
   background: var(--k-color-surface, #FFFFFF);
-  border-bottom: 1px solid var(--k-color-border, #E4E4E0);
+  border-bottom: 1px solid var(--k-color-border, #DADCE3);
 }
 .k-shell__bar-tools {
   margin-left: auto;
@@ -179,8 +179,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .k-shell__footer {
   padding: var(--k-space-md, 16px);
   font-size: var(--k-text-xs, 0.75rem);
-  color: var(--k-color-muted, #5B6170);
-  border-top: 1px solid var(--k-color-border, #E4E4E0);
+  color: var(--k-color-muted, #5B6275);
+  border-top: 1px solid var(--k-color-border, #DADCE3);
 }
 
 /* Règles de base : hors tiroir, ni hamburger, ni marque dans la barre, ni voile. */
@@ -195,7 +195,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-md, 8px);
   background: transparent;
   color: var(--k-color-text, #1F2430);
