@@ -2,6 +2,7 @@
 import KLoadingState from '../KLoadingState/KLoadingState.vue'
 
 type Row = Record<string, unknown>
+type Column = { key: string, label: string, align?: 'start' | 'end' | 'center', numeric?: boolean }
 
 /**
  * KTable : tableau de données simple (pas de tri ni de pagination à ce stade).
@@ -13,12 +14,17 @@ type Row = Record<string, unknown>
  * - Une cellule se personnalise par le slot `cell-<key>` (reçoit `row`, `value`).
  * - Trois états distincts : `loading` (KLoadingState), vide (slot `empty` ou
  *   `emptyLabel`), données.
+ * - `align` ne fait qu'aligner. `numeric: true` met les CELLULES (jamais l'en-tête)
+ *   en Space Mono à chasse tabulaire, alignées à droite par défaut. Une colonne
+ *   d'actions alignée à droite reste donc en Barlow (vécu 2026-12-10 : en-têtes
+ *   « ACTIONS », « VUES » et bouton « Lever la pause » en chasse fixe, parce que
+ *   la classe d'alignement portait aussi la police).
  */
 const props = withDefaults(defineProps<{
   caption: string
   hideCaption?: boolean
   /** Défauté : une prop oubliée rend un tableau vide, pas une exception */
-  columns?: { key: string, label: string, align?: 'start' | 'end' | 'center' }[]
+  columns?: Column[]
   rows?: Row[]
   /** Clé d'identité des lignes */
   rowKey?: string
@@ -32,6 +38,10 @@ const props = withDefaults(defineProps<{
   loadingLabel: 'Loading',
   emptyLabel: 'No data',
 })
+
+function alignOf(col: Column): string {
+  return `k-table__cell--${col.align ?? (col.numeric ? 'end' : 'start')}`
+}
 
 function keyOf(row: Row, index: number): string | number {
   const k = row[props.rowKey]
@@ -47,7 +57,7 @@ function keyOf(row: Row, index: number): string | number {
         <caption class="k-table__caption" :class="{ 'k-table__caption--hidden': hideCaption }">{{ caption }}</caption>
         <thead>
           <tr>
-            <th v-for="col in columns" :key="col.key" scope="col" :class="`k-table__cell--${col.align ?? 'start'}`">
+            <th v-for="col in columns" :key="col.key" scope="col" :class="alignOf(col)">
               {{ col.label }}
             </th>
           </tr>
@@ -59,7 +69,7 @@ function keyOf(row: Row, index: number): string | number {
             </td>
           </tr>
           <tr v-for="(row, i) in rows" v-else :key="keyOf(row, i)">
-            <td v-for="col in columns" :key="col.key" :class="`k-table__cell--${col.align ?? 'start'}`">
+            <td v-for="col in columns" :key="col.key" :class="[alignOf(col), { 'k-table__cell--num': col.numeric }]">
               <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]">{{ row[col.key] }}</slot>
             </td>
           </tr>
@@ -113,7 +123,9 @@ th {
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover td { background: var(--k-color-bg, #F7F7F9); }
 .k-table__cell--start { text-align: start; }
-.k-table__cell--end { text-align: end; font-family: var(--k-font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+.k-table__cell--end { text-align: end; }
+/* Chiffres : cellules seulement, jamais l'en-tête (Barlow Condensed). */
+td.k-table__cell--num { font-family: var(--k-font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
 .k-table__cell--center { text-align: center; }
 .k-table__empty {
   padding: var(--k-space-xl, 40px) var(--k-space-md, 16px);
