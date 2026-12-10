@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3'
 import KTable from './KTable.vue'
 import KBadge from '../KBadge/KBadge.vue'
+import KButton from '../KButton/KButton.vue'
 
 const meta: Meta<typeof KTable> = {
   title: 'Composants/KTable',
@@ -13,7 +14,7 @@ const columns = [
   { key: 'name', label: 'Compte' },
   { key: 'network', label: 'Réseau' },
   { key: 'mode', label: 'Mode' },
-  { key: 'actions', label: 'Actions (7 j)', align: 'end' as const },
+  { key: 'actions', label: 'Actions (7 j)', numeric: true },
 ]
 const rows = [
   { id: 1, name: 'Exemple Conseil', network: 'LinkedIn', mode: 'Assisté', actions: 42 },
@@ -44,5 +45,24 @@ export const Chargement: Story = {
     components: { KTable },
     setup: () => ({ columns }),
     template: '<KTable caption="Comptes sociaux" :columns="columns" loading loading-label="Chargement des comptes" />',
+  }),
+}
+/** Colonne d'actions alignée à droite : en-tête et bouton restent en Barlow. */
+export const AvecActions: Story = {
+  name: 'Avec actions',
+  render: () => ({
+    components: { KTable, KButton },
+    setup: () => ({
+      columns: [
+        { key: 'name', label: 'Compte' },
+        { key: 'actions', label: 'Actions (7 j)', numeric: true },
+        { key: 'do', label: 'Actions', align: 'end' as const },
+      ],
+      rows,
+    }),
+    template: `
+      <KTable caption="Comptes sociaux" :columns="columns" :rows="rows">
+        <template #cell-do><KButton size="sm" variant="secondary">Lever la pause</KButton></template>
+      </KTable>`,
   }),
 }

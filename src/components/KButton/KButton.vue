@@ -98,7 +98,9 @@ const spinnerSize = computed(() => (props.size === 'lg' ? 18 : props.size === 's
   gap: var(--k-space-sm, 8px);
   border: 1px solid transparent;
   border-radius: var(--k-radius-md, 8px);
-  font-family: inherit;
+  /* Pas `inherit` : un bouton posé dans une cellule chiffrée (Space Mono) ou
+   * une étiquette `.k-caps` garde la police des boutons (vécu 2026-12-10). */
+  font-family: var(--k-font-sans, system-ui, sans-serif);
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.2;
