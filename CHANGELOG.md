@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.2.0...v0.3.0) (2026-12-10)
+
+
+### Features
+
+* **charte:** charte « Menthe ajustée », polices embarquées, KStatusIcon et KDelta ([#4](https://github.com/Meridian-Synergy/kom360-ui/issues/4)) ([0d522dc](https://github.com/Meridian-Synergy/kom360-ui/commit/0d522dcaf87f87aa0ab65dd0d93a4f84799f4e9a))
+
 ## [0.2.0](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.1.0...v0.2.0) (2026-12-09)
 
 
