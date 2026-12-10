@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.3.0...v0.4.0) (2026-12-10)
+
+
+### Features
+
+* **composants:** KNetworkIcon et KNetworkLabel, logos des réseaux (Simple Icons) ([#6](https://github.com/Meridian-Synergy/kom360-ui/issues/6)) ([986acba](https://github.com/Meridian-Synergy/kom360-ui/commit/986acba7332cbf6924a1bd18f9621e747e6f4fbd))
+
 ## [0.3.0](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.2.0...v0.3.0) (2026-12-10)
 
 
