@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.4.0...v0.4.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **composants:** KNetworkLabel ne coupe plus le nom lettre par lettre ([#8](https://github.com/Meridian-Synergy/kom360-ui/issues/8)) ([5b39614](https://github.com/Meridian-Synergy/kom360-ui/commit/5b39614b812fe94a106c9812a74260217264282f))
+
 ## [0.4.0](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.3.0...v0.4.0) (2026-12-10)
 
 

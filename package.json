@@ -1,6 +1,6 @@
 {
   "name": "kom360-ui",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Kom360 design system: bibliothèque Vue 3 partagée (App et Web), avec Storybook",
   "type": "module",
   "main": "src/index.ts",
