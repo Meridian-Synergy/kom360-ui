@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.4.1...v0.4.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **composants:** Space Mono réservée aux cellules chiffrées, en-têtes et boutons en Barlow ([#10](https://github.com/Meridian-Synergy/kom360-ui/issues/10)) ([77f4dbb](https://github.com/Meridian-Synergy/kom360-ui/commit/77f4dbbabd72fa9801bb53e98c3810ab08a58336))
+
 ## [0.4.1](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.4.0...v0.4.1) (2026-12-10)
 
 
