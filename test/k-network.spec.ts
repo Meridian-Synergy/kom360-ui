@@ -91,6 +91,17 @@ describe('KNetworkLabel : logo et nom', () => {
     expect(w.text()).toBe('Instagram · exemple.fr')
   })
 
+  /**
+   * Garde de SOURCE (happy-dom ne calcule aucune mise en page ; le rendu a été
+   * regardé dans le journal de l'App à 375 px) : `overflow-wrap: anywhere`
+   * écrivait le nom lettre par lettre dans une colonne étroite.
+   */
+  it('le nom ne se coupe jamais lettre à lettre (overflow-wrap: break-word)', () => {
+    const style = readFileSync(join(import.meta.dirname, '..', 'src', 'components', 'KNetworkLabel', 'KNetworkLabel.vue'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    expect(style).toMatch(/\.k-network-label__name \{[^}]*overflow-wrap: break-word/)
+    expect(style).not.toContain('anywhere')
+  })
+
   it('page et groupe Facebook : même logo, noms distincts', () => {
     const page = mount(KNetworkLabel, { props: { network: 'facebook_page' } })
     const group = mount(KNetworkLabel, { props: { network: 'facebook_group' } })
