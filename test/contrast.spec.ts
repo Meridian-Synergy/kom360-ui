@@ -54,6 +54,11 @@ const PAIRS: Pair[] = [
   { fg: '--k-color-beta-text', bg: '--k-color-beta-bg', min: TEXT, where: 'alias BÊTA' },
   { fg: '--k-color-error', bg: '--k-color-surface', min: TEXT, where: 'alias erreur' },
   // Composants non textuels : 3:1 (anneau de focus, bord de champ au focus, courbe)
+  // Logos de réseaux (KNetworkIcon, ton de marque) : 3:1, sur fond et surface
+  ...['instagram', 'linkedin', 'tiktok', 'youtube', 'x', 'facebook', 'reddit'].flatMap(n => [
+    { fg: `--k-network-${n}`, bg: '--k-color-surface', min: 3, where: `logo ${n} sur surface` },
+    { fg: `--k-network-${n}`, bg: '--k-color-bg', min: 3, where: `logo ${n} sur page` },
+  ]),
   { fg: '--k-primary-text', bg: '--k-color-bg', min: 3, where: 'anneau de focus' },
   { fg: '--k-chart-series-1', bg: '--k-color-surface', min: 3, where: 'courbe de série (marque)' },
 ]

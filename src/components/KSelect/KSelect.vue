@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSlots } from 'vue'
 import KField from '../KField/KField.vue'
 
 /**
@@ -8,6 +9,10 @@ import KField from '../KField/KField.vue'
  * mobile il ouvre le sélecteur natif, il est accessible sans travail, et il
  * gère la recherche au clavier. Un dropdown custom ne se justifie que s'il doit
  * afficher autre chose que du texte (drapeaux, vignettes).
+ *
+ * Slot `prefix` : un repère visuel DÉCORATIF devant la valeur choisie (logo du
+ * réseau sélectionné…). Une `<option>` native ne peut pas porter d'image : le
+ * repère suit la valeur, le texte de l'option reste la seule information.
  *
  * ⚠️ inheritAttrs:false + v-bind="$attrs" SUR le select : sans ça `required`,
  * `name` ou `autocomplete` atterrissent sur le <div> et ne font rien.
@@ -32,6 +37,8 @@ withDefaults(defineProps<{
 })
 
 defineEmits<{ 'update:modelValue': [value: string] }>()
+
+const slots = useSlots()
 </script>
 
 <template>
@@ -44,7 +51,8 @@ defineEmits<{ 'update:modelValue': [value: string] }>()
     :required-label="requiredLabel"
   >
     <template #default="{ controlId, describedBy, invalid }">
-      <div class="k-select" :class="{ 'k-select--invalid': invalid, 'k-select--disabled': disabled }">
+      <div class="k-select" :class="{ 'k-select--invalid': invalid, 'k-select--disabled': disabled, 'k-select--prefixed': !!slots.prefix }">
+        <span v-if="slots.prefix" class="k-select__prefix" aria-hidden="true"><slot name="prefix" /></span>
         <select
           :id="controlId"
           class="k-select__control"
@@ -126,6 +134,15 @@ defineEmits<{ 'update:modelValue': [value: string] }>()
   appearance: none;
 }
 .k-select__control:focus { outline: none; }
+.k-select--prefixed .k-select__control { padding-left: 38px; }
+
+.k-select__prefix {
+  position: absolute;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
 
 .k-select__chevron {
   position: absolute;
