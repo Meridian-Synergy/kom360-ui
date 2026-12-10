@@ -37,12 +37,12 @@ withDefaults(defineProps<{
   padding: var(--k-space-2xl, 56px) var(--k-space-lg, 24px);
   text-align: center;
 }
-.k-loading-state__spinner { color: var(--k-color-primary-text, #C2410C); }
+.k-loading-state__spinner { color: var(--k-primary-text, #0B766F); }
 .k-loading-state__label {
   margin: 0;
   font-size: var(--k-text-sm, 0.875rem);
   font-weight: 600;
-  color: var(--k-color-muted, #5B6170);
+  color: var(--k-color-muted, #5B6275);
 }
 .k-loading-state__label--hidden {
   /* Masqué mais annoncé ; défini ici pour ne pas dépendre de base.css. */

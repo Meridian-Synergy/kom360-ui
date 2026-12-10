@@ -1,56 +1,68 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import KStatusIcon, { type KStatus } from '../KStatusIcon/KStatusIcon.vue'
 
 /**
- * KAlert: inline message block (info / success / warning / error).
+ * KAlert : bloc de message en ligne (info / success / warning / danger).
  *
- * Distinct from the three loading/empty/error states: this is a message ABOUT
- * something, not a state OF something. Don't use it as an empty state.
+ * Distinct des trois états chargement / vide / erreur : un message À PROPOS de
+ * quelque chose, pas l'état DE quelque chose. Ne pas s'en servir d'état vide.
  *
- * The `assertive` variant is announced immediately by screen readers: reserve
- * it for errors the user must act on now; everything else stays polite.
+ * Charte, règle 3 : l'icône d'état est toujours rendue (aucune prop ne la
+ * retire), le sens ne tient jamais à la seule couleur. Couleurs : familles
+ * `--k-<état>-*` (texte d'état pour le titre et l'icône, fond d'état).
+ *
+ * `assertive` : annoncé tout de suite par les lecteurs d'écran. Réservé aux
+ * erreurs sur lesquelles agir maintenant ; le reste est poli.
+ *
+ * `error` reste accepté (alias déprécié de `danger`, charte 0.2).
  */
 const props = withDefaults(defineProps<{
-  variant?: 'info' | 'success' | 'warning' | 'error'
-  /** Optional heading above the message */
+  variant?: 'info' | 'success' | 'warning' | 'danger' | 'error'
+  /** Titre facultatif au-dessus du message */
   title?: string
-  /** Announce immediately (role="alert") instead of politely */
+  /** Annoncer tout de suite (role="alert") plutôt que poliment */
   assertive?: boolean
 }>(), { variant: 'info' })
 
-const role = computed(() => (props.assertive || props.variant === 'error' ? 'alert' : 'status'))
+const status = computed<KStatus>(() => (props.variant === 'error' ? 'danger' : props.variant))
+const role = computed(() => (props.assertive || status.value === 'danger' ? 'alert' : 'status'))
 </script>
 
 <template>
-  <div class="k-alert" :class="`k-alert--${variant}`" :role="role">
-    <p v-if="title" class="k-alert__title">{{ title }}</p>
-    <div class="k-alert__body"><slot /></div>
+  <div class="k-alert" :class="`k-alert--${status}`" :role="role">
+    <KStatusIcon :status="status" :size="16" class="k-alert__icon" />
+    <div class="k-alert__content">
+      <p v-if="title" class="k-alert__title">{{ title }}</p>
+      <div class="k-alert__body"><slot /></div>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .k-alert {
-  border: 1px solid;
-  border-left-width: 4px;
+  display: flex;
+  gap: var(--k-space-sm, 8px);
+  align-items: flex-start;
+  border: 1px solid color-mix(in srgb, var(--k-alert-fg) 35%, transparent);
+  border-left: 4px solid var(--k-alert-fg);
   border-radius: var(--k-radius-md, 8px);
   padding: var(--k-space-md, 16px);
   font-size: var(--k-text-sm, 0.875rem);
-  /* Tint the page surface with the status hue instead of hard-coding a pastel:
-   * the result stays readable in both themes because it derives from the
-   * consumer's own surface token. */
-  background: color-mix(in srgb, var(--k-alert-hue) 8%, var(--k-color-surface, #FFFFFF));
-  border-color: color-mix(in srgb, var(--k-alert-hue) 45%, transparent);
-  border-left-color: var(--k-alert-hue);
+  background: var(--k-alert-bg);
   color: var(--k-color-text, #1F2430);
 }
-.k-alert--info    { --k-alert-hue: var(--k-color-info, #1D4ED8); }
-.k-alert--success { --k-alert-hue: var(--k-color-success, #166534); }
-.k-alert--warning { --k-alert-hue: var(--k-color-warning, #92400E); }
-.k-alert--error   { --k-alert-hue: var(--k-color-error, #B91C1C); }
+.k-alert--info    { --k-alert-fg: var(--k-info-text, #1D4ED8);    --k-alert-bg: var(--k-info-bg, #DBEAFE); }
+.k-alert--success { --k-alert-fg: var(--k-success-text, #166534); --k-alert-bg: var(--k-success-bg, #DCFCE7); }
+.k-alert--warning { --k-alert-fg: var(--k-warning-text, #92400E); --k-alert-bg: var(--k-warning-bg, #FEF3C7); }
+.k-alert--danger  { --k-alert-fg: var(--k-danger-text, #B91C1C);  --k-alert-bg: var(--k-danger-bg, #FEE2E2); }
 
+.k-alert__icon { color: var(--k-alert-fg); margin-top: 2px; }
+.k-alert__content { min-width: 0; flex: 1; }
 .k-alert__title {
   margin: 0 0 var(--k-space-xs, 4px);
   font-weight: 700;
+  color: var(--k-alert-fg);
 }
 .k-alert__body :deep(p:last-child) { margin-bottom: 0; }
 .k-alert__body :deep(p:first-child) { margin-top: 0; }

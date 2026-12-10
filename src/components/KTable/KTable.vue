@@ -72,7 +72,7 @@ function keyOf(row: Row, index: number): string | number {
 <style scoped>
 .k-table__scroll {
   overflow-x: auto;
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-md, 8px);
   background: var(--k-color-surface, #FFFFFF);
 }
@@ -98,25 +98,26 @@ function keyOf(row: Row, index: number): string | number {
 th,
 td {
   padding: 10px var(--k-space-md, 16px);
-  border-bottom: 1px solid var(--k-color-border, #E4E4E0);
+  border-bottom: 1px solid var(--k-color-border, #DADCE3);
   vertical-align: middle;
 }
 th {
-  font-size: var(--k-text-xs, 0.75rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-family: var(--k-font-condensed, 'Arial Narrow', sans-serif);
+  font-size: var(--k-text-sm, 0.875rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--k-color-muted, #5B6170);
+  color: var(--k-color-muted, #5B6275);
   white-space: nowrap;
 }
 tbody tr:last-child td { border-bottom: 0; }
-tbody tr:hover td { background: var(--k-color-bg, #FAFAF9); }
+tbody tr:hover td { background: var(--k-color-bg, #F7F7F9); }
 .k-table__cell--start { text-align: start; }
-.k-table__cell--end { text-align: end; font-variant-numeric: tabular-nums; }
+.k-table__cell--end { text-align: end; font-family: var(--k-font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
 .k-table__cell--center { text-align: center; }
 .k-table__empty {
   padding: var(--k-space-xl, 40px) var(--k-space-md, 16px);
   text-align: center;
-  color: var(--k-color-muted, #5B6170);
+  color: var(--k-color-muted, #5B6275);
 }
 </style>

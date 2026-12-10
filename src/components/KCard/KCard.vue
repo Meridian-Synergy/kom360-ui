@@ -34,7 +34,7 @@ withDefaults(defineProps<{
   gap: var(--k-space-md, 16px);
   background: var(--k-color-surface, #FFFFFF);
   color: var(--k-color-text, #1F2430);
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-lg, 14px);
   box-shadow: var(--k-shadow-sm, 0 1px 3px rgba(31, 36, 48, 0.08));
 }
@@ -51,6 +51,6 @@ withDefaults(defineProps<{
   justify-content: flex-end;
   gap: var(--k-space-sm, 8px);
   padding-top: var(--k-space-md, 16px);
-  border-top: 1px solid var(--k-color-border, #E4E4E0);
+  border-top: 1px solid var(--k-color-border, #DADCE3);
 }
 </style>

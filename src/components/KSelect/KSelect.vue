@@ -102,13 +102,13 @@ defineEmits<{ 'update:modelValue': [value: string] }>()
   display: flex;
   align-items: center;
   background: var(--k-color-surface, #FFFFFF);
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-md, 8px);
   /* Suit le thème pour que la liste déroulante native soit dessinée assortie. */
   color-scheme: var(--k-scheme, light);
 }
-.k-select:focus-within { border-color: var(--k-color-primary-text, #C2410C); }
-.k-select--invalid { border-color: var(--k-color-error, #B91C1C); }
+.k-select:focus-within { border-color: var(--k-primary-text, #0B766F); }
+.k-select--invalid { border-color: var(--k-danger-text, #B91C1C); }
 .k-select--disabled { opacity: 0.6; }
 
 .k-select__control {
@@ -131,6 +131,6 @@ defineEmits<{ 'update:modelValue': [value: string] }>()
   position: absolute;
   right: 12px;
   pointer-events: none;
-  color: var(--k-color-muted, #5B6170);
+  color: var(--k-color-muted, #5B6275);
 }
 </style>

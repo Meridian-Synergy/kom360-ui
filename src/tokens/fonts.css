@@ -1,0 +1,70 @@
+/*
+ * Kom360 : polices embarquées (charte « Menthe ajustée »).
+ *
+ * Fichiers woff2 servis par le consommateur lui-même (Vite les copie et les
+ * empreinte) : aucune requête vers Google Fonts à l'exécution, ni pour la vie
+ * privée ni pour la disponibilité. Sous-ensemble « latin » (fr, en, es : accents, guillemets,
+ * espaces fines, €, signe moins U+2212), issu de Fontsource 5.3.1.
+ *
+ * Licences : SIL Open Font License 1.1, texte joint dans src/fonts/OFL-*.txt.
+ *   Barlow, Barlow Condensed : Copyright 2017 The Barlow Project Authors
+ *   Space Mono               : Copyright 2016 The Space Mono Project Authors
+ *
+ * Importé par base.css : le consommateur n'a rien à ajouter.
+ */
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/barlow-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/barlow-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/barlow-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/barlow-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/barlow-condensed-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/space-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/space-mono-latin-700-normal.woff2') format('woff2');
+}

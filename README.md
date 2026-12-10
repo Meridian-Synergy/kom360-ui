@@ -13,8 +13,13 @@ Storybook. Consommé par `kom360-app` et `kom360-web` (Nuxt 3).
 ```css
 /* assets/css/main.css : les deux couches, une fois */
 @import "kom360-ui/tokens/tokens.css";
-@import "kom360-ui/tokens/base.css";
+@import "kom360-ui/tokens/base.css";   /* importe aussi les polices embarquées */
 ```
+
+Polices : Barlow, Barlow Condensed et Space Mono sont livrées en woff2 dans
+`src/fonts/` (licence SIL OFL 1.1 jointe) et servies par l'app elle-même :
+aucune requête vers Google Fonts. Pour précharger la police du texte, l'app
+peut ajouter un `<link rel="preload">` sur le fichier que Vite émet.
 
 ```ts
 // nuxt.config.ts

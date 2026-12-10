@@ -42,7 +42,7 @@ withDefaults(defineProps<{
   padding: var(--k-space-2xl, 56px) var(--k-space-lg, 24px);
   text-align: center;
 }
-.k-empty__icon { color: var(--k-color-muted, #5B6170); }
+.k-empty__icon { color: var(--k-color-muted, #5B6275); }
 .k-empty__title {
   margin: 0;
   font-size: var(--k-text-lg, 1.25rem);
@@ -53,7 +53,7 @@ withDefaults(defineProps<{
   margin: 0;
   max-width: 48ch;
   font-size: var(--k-text-sm, 0.875rem);
-  color: var(--k-color-muted, #5B6170);
+  color: var(--k-color-muted, #5B6275);
 }
 .k-empty__action { margin-top: var(--k-space-sm, 8px); }
 </style>

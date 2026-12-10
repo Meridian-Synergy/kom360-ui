@@ -1,67 +1,111 @@
 /*
- * Kom360 design tokens.
+ * Kom360 design tokens : charte « Menthe ajustée » (décision de Denis, 2026-12-10).
  *
- * Charte (contrat J1, § 4) : corail foncé (action) sur encre (structure),
- * sarcelle en accent, fond papier. Typographie système, aucune police livrée.
+ * Marque menthe bleu-vert, ADN Meridian Synergy « en pointillé » (encre, or
+ * réservé au logo). Quatre règles, vérifiées par les tests :
  *
- * Les contrastes WCAG AA de chaque paire texte/fond utilisée par les
- * composants sont VÉRIFIÉS par test/contrast.spec.ts, dans les deux thèmes.
- * Modifier une valeur ici sans relancer `pnpm test` revient à livrer à
- * l'aveugle : un orange qui « passe » sur un bon écran tombe sous 4,5:1.
+ *   1. Deux verts écartés : la teinte de la marque (≈176°) et celle du succès
+ *      (≈142°) restent à 25° au moins l'une de l'autre (test/charte.spec.ts).
+ *   2. Rôles séparés : `--k-primary-*` = marque (ce qui se clique : bouton,
+ *      lien, menu actif, focus, courbes) ; `--k-success-*`, `--k-warning-*`,
+ *      `--k-danger-*`, `--k-info-*`, `--k-neutral-*` = états (badges, alertes,
+ *      bandeaux, variations), jamais sur un bouton d'action, sauf `danger`
+ *      pour l'arrêt et la suppression.
+ *   3. Jamais la couleur seule : un état porte une icône et un libellé
+ *      (KBadge, KAlert, KStatusIcon), une variation porte flèche et signe (KDelta).
+ *   4. Graphiques neutres : séries en couleur de marque (`--k-chart-*`),
+ *      seules les variations prennent les couleurs d'état.
+ *
+ * Les contrastes WCAG AA de chaque paire texte/fond sont VÉRIFIÉS par
+ * test/contrast.spec.ts, dans les deux thèmes.
  *
  * Le consommateur importe ce fichier une fois, mais chaque composant porte
  * aussi un repli littéral `var(--token, valeur)` : rien ne casse s'il l'oublie.
  * Jamais de couleur brute dans un composant.
  */
 :root {
-  /* === Marque (indépendante du thème) === */
-  --k-color-coral:       #C2410C;  /* Primaire : aplat des CTA. Blanc dessus : 5.18:1 */
-  --k-color-coral-dark:  #9A3412;  /* Survol du CTA, texte corail renforcé */
-  --k-color-coral-light: #FB923C;  /* Texte corail sur fond SOMBRE. Illisible sur clair. */
-  --k-color-ink:         #1F2430;  /* Encre : texte et structure */
-  --k-color-teal:        #0F766E;  /* Accent sarcelle */
-  --k-color-teal-light:  #2DD4BF;  /* Accent sur fond sombre */
-  --k-color-paper:       #FAFAF9;  /* Fond clair */
-  --k-color-white:       #FFFFFF;
+  /* === Marque : ce qui se clique === */
+  --k-primary-solid: #0B766F;  /* Aplat (bouton principal). Blanc dessus : 5,48:1 */
+  --k-primary-hover: #095E58;  /* Aplat au survol. Blanc dessus : 7,63:1 */
+  --k-primary-on:    #FFFFFF;  /* Texte posé sur l'aplat */
+  --k-primary-text:  #0B766F;  /* Texte de marque (lien, menu actif) sur fond ou surface */
+  --k-primary-tint:  #E0F2F0;  /* Teinte (menu actif, BÊTA, bouton tonal). Texte de marque dessus : 4,73:1 */
+  /* Or : logo (« 360 ») et détail décoratif SEULEMENT, jamais un texte sur
+   * fond clair (2,29:1 sur blanc). Le logotype est hors critère WCAG 1.4.3. */
+  --k-gold: #C9A84C;
 
-  /* === Surfaces (thème clair par défaut) === */
+  /* === Neutres de structure === */
+  --k-color-ink:   #1F2430;
+  --k-color-paper: #F7F7F9;
+  --k-color-white: #FFFFFF;
+  --k-color-navy:  #10192C;
+
   --k-color-bg:      var(--k-color-paper);
   --k-color-surface: var(--k-color-white);
-  --k-color-border:  #E4E4E0;
+  --k-color-border:  #DADCE3;
   --k-color-text:    var(--k-color-ink);
-  --k-color-muted:   #5B6170;
+  --k-color-muted:   #5B6275;
 
-  /* === Action ===
-   * Deux tokens et non un seul : un aplat (fond de bouton, texte blanc dessus)
-   * et un TEXTE coloré (lien, libellé) n'ont pas la même contrainte. En thème
-   * sombre l'aplat reste corail foncé (le blanc y tient), le texte s'éclaircit. */
-  --k-color-primary:       var(--k-color-coral);
-  --k-color-primary-hover: var(--k-color-coral-dark);
-  --k-color-on-primary:    var(--k-color-white);
-  --k-color-primary-text:  var(--k-color-coral);
+  /* === États : texte sur fond (badge, alerte), aplat (bandeau, variation) ===
+   * L'aplat est le même dans les deux thèmes : c'est lui qui porte le blanc. */
+  --k-success-text:  #166534;
+  --k-success-bg:    #DCFCE7;
+  --k-success-solid: #15803D;
+  --k-success-on:    #FFFFFF;
 
-  --k-color-accent:    var(--k-color-teal);
-  --k-color-on-accent: var(--k-color-white);
+  --k-warning-text:  #92400E;
+  --k-warning-bg:    #FEF3C7;
+  --k-warning-solid: #B45309;
+  --k-warning-on:    #FFFFFF;
 
-  /* Aplat destructif : constant dans les deux thèmes, comme le primaire.
-   * `--k-color-error` est un TEXTE ; en thème sombre il s'éclaircit et ne
-   * porterait plus le blanc. */
-  --k-color-danger:    #B91C1C;
-  --k-color-on-danger: var(--k-color-white);
+  --k-danger-text:   #B91C1C;
+  --k-danger-bg:     #FEE2E2;
+  --k-danger-solid:  #B91C1C;  /* Seul aplat d'état admis sur un bouton : arrêt, suppression */
+  --k-danger-on:     #FFFFFF;
 
-  /* === États === */
-  --k-color-success: #166534;
-  --k-color-warning: #92400E;
-  --k-color-error:   #B91C1C;
-  --k-color-info:    #1D4ED8;
+  --k-info-text:     #1D4ED8;
+  --k-info-bg:       #DBEAFE;
+  --k-info-solid:    #1D4ED8;
+  --k-info-on:       #FFFFFF;
 
-  /* === Mention BÊTA (badge du DS, visible sur l'App et le Web) === */
-  --k-color-beta-bg:   #FFEDD5;
-  --k-color-beta-text: #9A3412;
+  --k-neutral-text:  #5B6275;
+  --k-neutral-bg:    #F1F2F5;
+  --k-neutral-solid: #5B6275;
+  --k-neutral-on:    #FFFFFF;
 
-  /* === Typographie : système, pas de police externe === */
-  --k-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --k-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* === Graphiques (règle 4) : séries en marque, variations en état === */
+  --k-chart-series-1: var(--k-primary-solid);
+  --k-chart-series-2: var(--k-color-muted);
+  --k-chart-grid:     var(--k-color-border);
+  --k-chart-up:       var(--k-success-text);
+  --k-chart-down:     var(--k-danger-text);
+
+  /* === Alias de compatibilité (charte 0.2, consommés par l'App et le site) ===
+   * Ils pointent vers les nouvelles familles : ne pas leur donner de valeur
+   * propre. À retirer quand l'App et le site seront passés aux nouveaux noms. */
+  --k-color-primary:       var(--k-primary-solid);
+  --k-color-primary-hover: var(--k-primary-hover);
+  --k-color-on-primary:    var(--k-primary-on);
+  --k-color-primary-text:  var(--k-primary-text);
+  /* L'accent sarcelle n'existe plus : il devient la marque. */
+  --k-color-accent:        var(--k-primary-solid);
+  --k-color-on-accent:     var(--k-primary-on);
+  --k-color-danger:        var(--k-danger-solid);
+  --k-color-on-danger:     var(--k-danger-on);
+  --k-color-success:       var(--k-success-text);
+  --k-color-warning:       var(--k-warning-text);
+  --k-color-error:         var(--k-danger-text);
+  --k-color-info:          var(--k-info-text);
+  --k-color-beta-bg:       var(--k-primary-tint);
+  --k-color-beta-text:     var(--k-primary-text);
+
+  /* === Typographie : polices embarquées (fonts.css, licence OFL), aucune
+   * requête tierce. Barlow pour le texte et les titres, Barlow Condensed pour
+   * les étiquettes en capitales (sections de menu, BÊTA), Space Mono pour les
+   * chiffres, codes et valeurs de tuiles. === */
+  --k-font-sans:      'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --k-font-condensed: 'Barlow Condensed', 'Barlow', system-ui, 'Arial Narrow', sans-serif;
+  --k-font-mono:      'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --k-text-xs: 0.75rem;
   --k-text-sm: 0.875rem;
@@ -103,35 +147,36 @@
    * suivent ce jeton. ⚠️ Jamais de `color-scheme` en dur sur un champ. */
   --k-scheme: light;
 
-  --k-focus-ring:   2px solid var(--k-color-primary-text);
+  --k-focus-ring:   2px solid var(--k-primary-text);
   --k-focus-offset: 2px;
 }
 
 /*
- * Thème sombre. Ne surcharge que les tokens SÉMANTIQUES ; les valeurs de
- * marque restent les mêmes.
+ * Thème sombre (fond marine). Ne surcharge que des valeurs ; les alias
+ * ci-dessus suivent d'eux-mêmes, car `var()` se résout sur l'élément.
  */
 :root[data-theme='dark'] {
-  --k-color-bg:      #15171C;
-  --k-color-surface: #1E2129;
-  --k-color-border:  #2E323C;
-  --k-color-text:    #EDEDEF;
-  --k-color-muted:   #A1A6B3;
+  --k-primary-solid: #5EEAD4;  /* Sur marine : 11,85:1 */
+  --k-primary-hover: #99F6E4;
+  --k-primary-on:    #10192C;  /* Texte marine sur la menthe claire : 11,85:1 */
+  --k-primary-text:  #5EEAD4;
+  --k-primary-tint:  #10302E;
+
+  --k-color-bg:      var(--k-color-navy);
+  --k-color-surface: #182236;
+  --k-color-border:  #2A3550;
+  --k-color-text:    #E8EAF0;
+  --k-color-muted:   #A3ACC0;
   --k-scheme:        dark;
 
-  /* L'aplat garde le corail foncé : c'est lui qui porte le blanc à 5.18:1.
-   * Le corail en TEXTE, lui, tombe sous le seuil sur fond sombre : on prend
-   * la teinte claire. */
-  --k-color-primary-text: var(--k-color-coral-light);
-
-  --k-color-accent:    var(--k-color-teal-light);
-  --k-color-on-accent: #15171C;
-
-  --k-color-success: #4ADE80;
-  --k-color-warning: #FBBF24;
-  --k-color-error:   #F87171;
-  --k-color-info:    #60A5FA;
-
-  --k-color-beta-bg:   #431407;
-  --k-color-beta-text: #FDBA74;
+  --k-success-text: #4ADE80;
+  --k-success-bg:   #0F2E1C;
+  --k-warning-text: #FBBF24;
+  --k-warning-bg:   #3A2E12;
+  --k-danger-text:  #F87171;
+  --k-danger-bg:    #3B1518;
+  --k-info-text:    #93C5FD;
+  --k-info-bg:      #172A4A;
+  --k-neutral-text: #A3ACC0;
+  --k-neutral-bg:   #222C42;
 }

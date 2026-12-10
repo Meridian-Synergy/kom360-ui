@@ -126,7 +126,7 @@ onBeforeUnmount(() => form?.removeEventListener('submit', onFormSubmit))
   align-items: stretch;
   gap: var(--k-space-xs, 4px);
   background: var(--k-color-surface, #FFFFFF);
-  border: 1px solid var(--k-color-border, #E4E4E0);
+  border: 1px solid var(--k-color-border, #DADCE3);
   border-radius: var(--k-radius-md, 8px);
   /* Follow the theme so the browser's own chrome (autofill, date/time picker
    * indicators, scrollbars) is drawn light or dark to match. Hard-coding
@@ -135,9 +135,9 @@ onBeforeUnmount(() => form?.removeEventListener('submit', onFormSubmit))
   color-scheme: var(--k-scheme, light);
 }
 .k-input:focus-within {
-  border-color: var(--k-color-primary-text, #C2410C);
+  border-color: var(--k-primary-text, #0B766F);
 }
-.k-input--invalid { border-color: var(--k-color-error, #B91C1C); }
+.k-input--invalid { border-color: var(--k-danger-text, #B91C1C); }
 .k-input--disabled { opacity: 0.6; }
 
 .k-input__control {
@@ -153,7 +153,7 @@ onBeforeUnmount(() => form?.removeEventListener('submit', onFormSubmit))
   font-size: var(--k-text-md, 1rem);
 }
 .k-input__control:focus { outline: none; }
-.k-input__control::placeholder { color: var(--k-color-muted, #5B6170); }
+.k-input__control::placeholder { color: var(--k-color-muted, #5B6275); }
 
 /* Suppress the browser's own reveal control, else Edge shows two eyes. */
 .k-input__control::-ms-reveal,
@@ -167,7 +167,7 @@ onBeforeUnmount(() => form?.removeEventListener('submit', onFormSubmit))
   border: 0;
   border-radius: inherit;
   background: transparent;
-  color: var(--k-color-primary-text, #C2410C);
+  color: var(--k-primary-text, #0B766F);
   font-family: inherit;
   font-size: var(--k-text-xs, 0.75rem);
   font-weight: 600;

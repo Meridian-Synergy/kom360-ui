@@ -116,18 +116,18 @@ const describedBy = computed(() => {
 }
 .k-field__required {
   font-weight: 400;
-  color: var(--k-color-muted, #5B6170);
+  color: var(--k-color-muted, #5B6275);
 }
 .k-field__hint {
   margin: 0;
   font-size: var(--k-text-xs, 0.75rem);
-  color: var(--k-color-muted, #5B6170);
+  color: var(--k-color-muted, #5B6275);
 }
 .k-field__error {
   margin: 0;
   font-size: var(--k-text-xs, 0.75rem);
   font-weight: 600;
-  color: var(--k-color-error, #B91C1C);
+  color: var(--k-danger-text, #B91C1C);
 }
 /* Copie locale de la classe de base.css : le composant reste juste chez un
  * consommateur qui n'importerait pas la couche de base. */
