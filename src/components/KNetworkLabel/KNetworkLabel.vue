@@ -38,5 +38,8 @@ const text = computed(() => props.name?.trim() || NETWORK_NAME[props.network] ||
   max-width: 100%;
   vertical-align: middle;
 }
-.k-network-label__name { min-width: 0; overflow-wrap: anywhere; }
+/* `break-word`, pas `anywhere` : `anywhere` abaisse la largeur minimale du nom à
+ * une lettre, et une colonne de tableau étroite l'écrivait lettre par lettre
+ * (journal de l'App à 375 px, 10/12). `break-word` ne coupe qu'un mot trop long. */
+.k-network-label__name { min-width: 0; overflow-wrap: break-word; }
 </style>
