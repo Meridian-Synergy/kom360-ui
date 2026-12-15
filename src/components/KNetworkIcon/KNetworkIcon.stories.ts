@@ -19,7 +19,7 @@ type Story = StoryObj<typeof KNetworkIcon>
 
 export const Playground: Story = {}
 
-/** Les huit réseaux, couleur officielle puis monochrome. Le nom accompagne toujours le logo. */
+/** Les réseaux de Kom360, couleur officielle puis monochrome. Le nom accompagne toujours le logo. */
 export const Tous: Story = {
   render: () => ({
     components: { KNetworkIcon },

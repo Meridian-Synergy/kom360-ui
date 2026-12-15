@@ -84,7 +84,8 @@
    * relevée dans Simple Icons (16.40.0 ; LinkedIn : 13.21.0, dernière version
    * qui le porte). Jamais une autre teinte : un logo se montre dans sa couleur
    * ou en monochrome (`tone="mono"`, couleur du texte). Contraste ≥ 3:1 sur
-   * fond et surface (WCAG 1.4.11), vérifié par test/contrast.spec.ts. */
+   * fond et surface (WCAG 1.4.11), vérifié par test/contrast.spec.ts. Telegram
+   * (#26A5E4, 2,8:1 sur blanc) se montre en monochrome sur fond clair. */
   --k-network-instagram: #FF0069;
   --k-network-linkedin:  #0A66C2;
   --k-network-tiktok:    #000000;
@@ -92,6 +93,14 @@
   --k-network-x:         #000000;
   --k-network-facebook:  #0866FF;
   --k-network-reddit:    #FF4500;
+  --k-network-threads:   #000000;
+  --k-network-bluesky:   #1185FE;
+  --k-network-pinterest: #BD081C;
+  --k-network-google:    #4285F4;
+  --k-network-mastodon:  #6364FF;
+  --k-network-telegram:  var(--k-color-text);
+  --k-network-discord:   #5865F2;
+  --k-network-slack:     #4A154B;
 
   /* === Alias de compatibilité (charte 0.2, consommés par l'App et le site) ===
    * Ils pointent vers les nouvelles familles : ne pas leur donner de valeur
@@ -199,4 +208,9 @@
   --k-network-linkedin: var(--k-color-text);
   --k-network-tiktok:   var(--k-color-text);
   --k-network-x:        var(--k-color-text);
+  /* Threads et Slack (noir, aubergine) et Pinterest (2,4:1) : même règle. Telegram reprend son bleu. */
+  --k-network-threads:  var(--k-color-text);
+  --k-network-slack:    var(--k-color-text);
+  --k-network-pinterest: var(--k-color-text);
+  --k-network-telegram: #26A5E4;
 }
