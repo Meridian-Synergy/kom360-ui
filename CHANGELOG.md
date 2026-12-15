@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.4.2...v0.5.0) (2026-12-15)
+
+
+### Features
+
+* **reseaux:** huit réseaux de plus (Threads, Bluesky, Pinterest, Google Business Profile, Mastodon, Telegram, Discord, Slack) ([#12](https://github.com/Meridian-Synergy/kom360-ui/issues/12)) ([4a71322](https://github.com/Meridian-Synergy/kom360-ui/commit/4a71322a239d98ab0181e2e2cc8dce8c63315372))
+* **reseaux:** point d'entrée kom360-ui/networks (données seules, sans Vue) ([#15](https://github.com/Meridian-Synergy/kom360-ui/issues/15)) ([3ce9498](https://github.com/Meridian-Synergy/kom360-ui/commit/3ce9498ac37cbce058bc0d9969f56e076812db62))
+
 ## [0.4.2](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.4.1...v0.4.2) (2026-12-10)
 
 
