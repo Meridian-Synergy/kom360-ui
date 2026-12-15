@@ -28,8 +28,9 @@ function reference(version: string, slug: string) {
 }
 
 describe('KNetworkIcon : logos Simple Icons tels quels', () => {
-  it('les huit réseaux de Kom360, chacun avec un logo', () => {
-    expect([...K_NETWORKS]).toEqual(['instagram', 'linkedin', 'tiktok', 'youtube', 'x', 'facebook_page', 'facebook_group', 'reddit'])
+  it('les seize réseaux de Kom360, chacun avec un logo', () => {
+    expect([...K_NETWORKS]).toEqual(['instagram', 'linkedin', 'tiktok', 'youtube', 'x', 'facebook_page', 'facebook_group', 'reddit',
+      'threads', 'bluesky', 'pinterest', 'google_business', 'mastodon', 'telegram', 'discord', 'slack'])
     for (const n of K_NETWORKS) expect(BRAND_ICON[NETWORK_BRAND[n]], n).toBeTruthy()
   })
 
@@ -43,7 +44,8 @@ describe('KNetworkIcon : logos Simple Icons tels quels', () => {
   /** « Jamais recoloré » : la couleur claire est l'hexadécimal officiel ; la sombre, le même ou le texte (blanc). */
   it.each(Object.entries(BRAND_ICON))('%s : couleur officielle, ou blanche sur fond sombre', (brand, icon) => {
     const official = reference(icon.version, brand).hex
-    expect(hexColor(loadTheme('light'), `--k-network-${brand}`)).toBe(official)
+    // Telegram : 2,8:1 sur blanc, monochrome (couleur du texte) sur fond clair.
+    expect(hexColor(loadTheme('light'), `--k-network-${brand}`)).toBe(brand === 'telegram' ? hexColor(loadTheme('light'), '--k-color-text') : official)
     const dark = hexColor(loadTheme('dark'), `--k-network-${brand}`)
     expect([official, hexColor(loadTheme('dark'), '--k-color-text')]).toContain(dark)
   })
