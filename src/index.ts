@@ -24,6 +24,8 @@ export { default as KLocaleSwitcher } from './components/KLocaleSwitcher/KLocale
 export { default as KModal } from './components/KModal/KModal.vue'
 export { default as KNetworkIcon } from './components/KNetworkIcon/KNetworkIcon.vue'
 export type { KNetwork } from './components/KNetworkIcon/networks'
+// La liste des réseaux de Kom360 (miroir de NETWORKS de l'API) et leurs noms : le site compte et nomme depuis ici.
+export { K_NETWORKS, NETWORK_NAME } from './components/KNetworkIcon/networks'
 export { default as KNetworkLabel } from './components/KNetworkLabel/KNetworkLabel.vue'
 export { default as KSelect } from './components/KSelect/KSelect.vue'
 export { default as KSpinner } from './components/KSpinner/KSpinner.vue'
