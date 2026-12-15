@@ -22,7 +22,9 @@ const REQUIRED_PROPS: Record<string, Record<string, unknown>> = {
 }
 
 describe('rendu serveur', () => {
-  const components = Object.entries(DS) as [string, object][]
+  // Les composants seulement : l'index exporte aussi des données (K_NETWORKS, NETWORK_NAME).
+  const components = (Object.entries(DS) as [string, object][])
+    .filter(([, v]) => !!v && typeof v === 'object' && !Array.isArray(v) && ('setup' in v || 'render' in v))
 
   it('l\'index exporte des composants', () => {
     expect(components.length).toBeGreaterThan(5)
