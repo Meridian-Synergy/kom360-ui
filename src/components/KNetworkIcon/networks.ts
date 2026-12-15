@@ -13,7 +13,7 @@
  * compare au paquet `simple-icons` de la version citée.
  */
 export type KNetwork = 'instagram' | 'linkedin' | 'tiktok' | 'youtube' | 'x' | 'facebook_page' | 'facebook_group' | 'reddit'
-  | 'threads' | 'bluesky' | 'pinterest' | 'google_business' | 'mastodon' | 'telegram' | 'discord' | 'slack'
+  | 'threads' | 'bluesky' | 'pinterest' | 'google_business_profile' | 'mastodon' | 'telegram' | 'discord' | 'slack'
 
 export type KNetworkBrand = 'instagram' | 'linkedin' | 'tiktok' | 'youtube' | 'x' | 'facebook' | 'reddit'
   | 'threads' | 'bluesky' | 'pinterest' | 'google' | 'mastodon' | 'telegram' | 'discord' | 'slack'
@@ -21,7 +21,7 @@ export type KNetworkBrand = 'instagram' | 'linkedin' | 'tiktok' | 'youtube' | 'x
 /** Les réseaux de Kom360, dans l'ordre de l'API. */
 export const K_NETWORKS: readonly KNetwork[] = [
   'instagram', 'linkedin', 'tiktok', 'youtube', 'x', 'facebook_page', 'facebook_group', 'reddit',
-  'threads', 'bluesky', 'pinterest', 'google_business', 'mastodon', 'telegram', 'discord', 'slack',
+  'threads', 'bluesky', 'pinterest', 'google_business_profile', 'mastodon', 'telegram', 'discord', 'slack',
 ]
 
 /** Le logo (marque) de chaque réseau. */
@@ -37,7 +37,7 @@ export const NETWORK_BRAND: Record<KNetwork, KNetworkBrand> = {
   threads: 'threads',
   bluesky: 'bluesky',
   pinterest: 'pinterest',
-  google_business: 'google',
+  google_business_profile: 'google',
   mastodon: 'mastodon',
   telegram: 'telegram',
   discord: 'discord',
@@ -57,7 +57,7 @@ export const NETWORK_NAME: Record<KNetwork, string> = {
   threads: 'Threads',
   bluesky: 'Bluesky',
   pinterest: 'Pinterest',
-  google_business: 'Google Business Profile',
+  google_business_profile: 'Google Business Profile',
   mastodon: 'Mastodon',
   telegram: 'Telegram',
   discord: 'Discord',

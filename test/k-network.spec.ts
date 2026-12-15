@@ -30,7 +30,7 @@ function reference(version: string, slug: string) {
 describe('KNetworkIcon : logos Simple Icons tels quels', () => {
   it('les seize réseaux de Kom360, chacun avec un logo', () => {
     expect([...K_NETWORKS]).toEqual(['instagram', 'linkedin', 'tiktok', 'youtube', 'x', 'facebook_page', 'facebook_group', 'reddit',
-      'threads', 'bluesky', 'pinterest', 'google_business', 'mastodon', 'telegram', 'discord', 'slack'])
+      'threads', 'bluesky', 'pinterest', 'google_business_profile', 'mastodon', 'telegram', 'discord', 'slack'])
     for (const n of K_NETWORKS) expect(BRAND_ICON[NETWORK_BRAND[n]], n).toBeTruthy()
   })
 
