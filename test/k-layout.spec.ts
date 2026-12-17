@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import KAlert from '../src/components/KAlert/KAlert.vue'
@@ -29,6 +31,15 @@ describe('KCard', () => {
     const w = mount(KCard, { slots: { default: 'x' } })
     expect(w.find('header').exists()).toBe(false)
     expect(w.find('footer').exists()).toBe(false)
+  })
+})
+
+describe('KCard : champ posé directement dans la carte', () => {
+  // happy-dom ne calcule pas la mise en page : la hauteur réelle est mesurée par l'e2e de l'App
+  // (Plages horaires) ; ici on garde la règle, qui doit viser les SEULS enfants directs.
+  it('un KField enfant direct du corps mesure son contenu (height: auto)', () => {
+    const css = readFileSync(resolve(process.cwd(), 'src/components/KCard/KCard.vue'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    expect(css).toMatch(/\.k-card__body\s*>\s*:slotted\(\.k-field\)\s*\{\s*height:\s*auto;\s*\}/)
   })
 })
 
