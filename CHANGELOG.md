@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.5.0...v0.5.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **KCard:** un champ posé directement dans une carte mesure son contenu ([#16](https://github.com/Meridian-Synergy/kom360-ui/issues/16)) ([879fd31](https://github.com/Meridian-Synergy/kom360-ui/commit/879fd318939c36435507cc2575d2d7707db09ad3))
+
 ## [0.5.0](https://github.com/Meridian-Synergy/kom360-ui/compare/v0.4.2...v0.5.0) (2026-12-15)
 
 
