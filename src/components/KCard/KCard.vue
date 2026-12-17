@@ -46,6 +46,15 @@ withDefaults(defineProps<{
   font-size: var(--k-text-lg, 1.25rem);
   font-weight: 700;
 }
+/*
+ * A field placed DIRECTLY in a card is alone on its line: it measures its own
+ * content. KField's `height: 100%` (meant for fields stretched side by side by
+ * a grid) resolved against the card body here, once the card itself was
+ * stretched by a page grid: the field filled the body, its control fell to the
+ * bottom and the rest of the card spilled out under the next card (Kom360,
+ * Plages horaires, 17/12). Fields nested in a grid inside the card keep it.
+ */
+.k-card__body > :slotted(.k-field) { height: auto; }
 .k-card__footer {
   display: flex;
   justify-content: flex-end;
