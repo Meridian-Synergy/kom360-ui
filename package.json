@@ -44,7 +44,7 @@
     "@vue/test-utils": "2.4.11",
     "eslint": "10.8.0",
     "flag-icons": "7.5.0",
-    "happy-dom": "20.11.1",
+    "happy-dom": "21.0.4",
     "simple-icons": "16.40.0",
     "simple-icons-13": "npm:simple-icons@13.21.0",
     "storybook": "10.5.6",
